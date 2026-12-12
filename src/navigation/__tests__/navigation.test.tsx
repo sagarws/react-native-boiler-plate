@@ -7,7 +7,6 @@ import { storage } from '@/store/mmkv';
 import { themePresetPreference, typographyPreference } from '@/theme';
 import App from '../../../App';
 import { tabAccessStore } from '../drawer/tabAccess';
-import { sidebarPrefs } from '../drawer/sidebarPrefs';
 
 /**
  * End-to-end app flow under Jest: onboarding, home, settings, appearance and
@@ -97,7 +96,6 @@ afterEach(async () => {
   captureSettingsStore.resetCacheForTest();
   historyStore.resetCacheForTest();
   tabAccessStore.resetCacheForTest();
-  sidebarPrefs.resetForTests();
 });
 
 describe('first launch', () => {
@@ -449,44 +447,6 @@ describe('after onboarding', () => {
     const renderer = await renderApp();
     await pressLabel(renderer, 'Open menu');
     await pressLabel(renderer, 'Manage Life');
-  });
-
-  it('hides a sidebar option chosen after tapping the logo', async () => {
-    // Only tabs allowed in tab access can be shown or hidden.
-    tabAccessStore.set('Utility', true);
-    tabAccessStore.set('ManageLife', true);
-    const renderer = await renderApp();
-    await pressLabel(renderer, 'Open menu');
-    await pressId(renderer, 'drawer-logo');
-
-    const toggle = renderer.root.findByProps({
-      testID: 'drawer-toggle-utility',
-    });
-    expect(toggle.props.value).toBe(true);
-    await ReactTestRenderer.act(async () => {
-      toggle.props.onValueChange(false);
-    });
-    await pressId(renderer, 'drawer-edit-done');
-
-    expect(pressable(renderer, p => p.accessibilityLabel === 'Utility')).toBe(
-      undefined,
-    );
-    expect(
-      pressable(renderer, p => p.accessibilityLabel === 'Manage Life'),
-    ).toBeDefined();
-    expect(storage.getString('app.sidebarHidden')).toBe('["utility"]');
-
-    // Edit mode still lists it, so it can be shown again.
-    await pressId(renderer, 'drawer-logo');
-    await ReactTestRenderer.act(async () => {
-      renderer.root
-        .findByProps({ testID: 'drawer-toggle-utility' })
-        .props.onValueChange(true);
-    });
-    await pressId(renderer, 'drawer-logo');
-    expect(
-      pressable(renderer, p => p.accessibilityLabel === 'Utility'),
-    ).toBeDefined();
   });
 
   it('reaches every main screen from the drawer', async () => {

@@ -311,11 +311,7 @@
       "noneOn": "Every tab is off. Tap the logo 5 times again to turn one back on."
     },
     "liveCamera": "Share Live Camera",
-    "audioStudio": "8D Audio Studio",
-    "editOptions": "Show or hide sidebar options",
-    "editOptionsHint": "Lists every option with a switch to show or hide it",
-    "editHint": "Choose what the sidebar shows. Tap the logo or Done when finished.",
-    "showOption": "Show {{name}} in the sidebar"
+    "audioStudio": "8D Audio Studio"
   },
   "devSettings": {
     "title": "Developer settings",

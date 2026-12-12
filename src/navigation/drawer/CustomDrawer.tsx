@@ -4,7 +4,6 @@ import {
   Pressable,
   ScrollView,
   StyleSheet,
-  Switch,
   Text,
   View,
 } from 'react-native';
@@ -20,7 +19,6 @@ import { useTheme } from '@/theme';
 import { useDrawer } from './DrawerContext';
 import { TabAccessModal } from './TabAccessModal';
 import { useTabAccess } from './tabAccess';
-import { sidebarPrefs, useHiddenSidebarItems } from './sidebarPrefs';
 import { ROUTES } from '../routes';
 import type { MainStackParamList } from '../types';
 
@@ -89,9 +87,6 @@ const ITEMS: readonly {
  * Side panel: the brand, the main destinations (only the tabs switched on in
  * tabAccess.ts — tap the logo 5 times to change them) and — only when the
  * boilerplate's auth is switched on — the signed-in user and sign out.
- *
- * Tapping the logo switches to edit mode: every option is listed with a
- * show/hide switch, saved on the phone. Tap the logo (or Done) to finish.
  */
 export function CustomDrawer() {
   const { t } = useTranslation();
@@ -101,17 +96,10 @@ export function CustomDrawer() {
   const { closeDrawer } = useDrawer();
   const session = useSession();
   const access = useTabAccess();
-  const hidden = useHiddenSidebarItems();
-  const [editing, setEditing] = useState(false);
-  // Allowed tabs (tabAccess, behind the password) and, among them, the ones
-  // the user did not hide. While editing, every allowed tab is listed.
-  const allowedItems = ITEMS.filter(item => access[item.screen]);
-  const visibleItems = editing
-    ? allowedItems
-    : allowedItems.filter(item => !hidden.has(item.label));
+  const visibleItems = ITEMS.filter(item => access[item.screen]);
 
-  // One tap on the logo toggles editing; 5 quick taps (each within 800 ms of
-  // the last) open the hidden tab-access panel instead.
+  // Tapping the logo 5 times (each within 800 ms of the last) opens the
+  // hidden tab-access panel.
   const [accessOpen, setAccessOpen] = useState(false);
   const taps = useRef({ count: 0, last: 0 });
   const onLogoPress = () => {
@@ -121,11 +109,8 @@ export function CustomDrawer() {
     tp.last = now;
     if (tp.count >= SECRET_TAPS) {
       tp.count = 0;
-      setEditing(false);
       setAccessOpen(true);
-      return;
     }
-    setEditing(current => !current);
   };
 
   // The drawer wraps the main stack rather than living inside it, so this
@@ -165,13 +150,10 @@ export function CustomDrawer() {
         }}
       >
         <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={t('drawer.editOptions')}
-          accessibilityHint={t('drawer.editOptionsHint')}
-          accessibilityState={{ selected: editing }}
           onPress={onLogoPress}
-          style={styles.logo}
           testID="drawer-logo"
+          accessible={false}
+          style={styles.logo}
         >
           <BrandLogo size={44} variant="lockupLight" />
         </Pressable>
@@ -200,76 +182,33 @@ export function CustomDrawer() {
         ) : null}
       </View>
 
-      {editing ? (
-        <View
-          style={[
-            styles.editBar,
-            {
-              backgroundColor: colors.primarySoft,
-              paddingHorizontal: spacing.lg,
-              paddingVertical: spacing.sm,
-              gap: spacing.sm,
-            },
-          ]}
-        >
-          <Text
-            style={[
-              typography.caption,
-              styles.editHint,
-              { color: colors.textPrimary },
-            ]}
-          >
-            {t('drawer.editHint')}
-          </Text>
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={t('common.done')}
-            hitSlop={spacing.sm}
-            onPress={() => setEditing(false)}
-            testID="drawer-edit-done"
-          >
-            <Text style={[typography.label, { color: colors.primaryText }]}>
-              {t('common.done')}
-            </Text>
-          </Pressable>
-        </View>
-      ) : null}
-
       {/* Scrolls when the list is taller than the screen (e.g. landscape). */}
       <ScrollView
         style={styles.items}
         contentContainerStyle={{ padding: spacing.sm, gap: spacing.xs }}
       >
-        {visibleItems.map(item =>
-          editing ? (
-            <EditRow
-              key={item.screen}
-              item={item}
-              visible={!hidden.has(item.label)}
-            />
-          ) : (
-            <Pressable
-              key={item.screen}
-              accessibilityRole="button"
-              accessibilityLabel={t(`drawer.${item.label}`)}
-              onPress={go(item.screen)}
-              style={({ pressed }) => [
-                styles.row,
-                {
-                  borderRadius: radius.lg,
-                  paddingHorizontal: spacing.md,
-                  gap: spacing.md,
-                },
-                pressed && { backgroundColor: colors.primarySoft },
-              ]}
-            >
-              <Icon name={item.icon} size={20} color={colors.primaryText} />
-              <Text style={[typography.label, { color: colors.textPrimary }]}>
-                {t(`drawer.${item.label}`)}
-              </Text>
-            </Pressable>
-          ),
-        )}
+        {visibleItems.map(item => (
+          <Pressable
+            key={item.screen}
+            accessibilityRole="button"
+            accessibilityLabel={t(`drawer.${item.label}`)}
+            onPress={go(item.screen)}
+            style={({ pressed }) => [
+              styles.row,
+              {
+                borderRadius: radius.lg,
+                paddingHorizontal: spacing.md,
+                gap: spacing.md,
+              },
+              pressed && { backgroundColor: colors.primarySoft },
+            ]}
+          >
+            <Icon name={item.icon} size={20} color={colors.primaryText} />
+            <Text style={[typography.label, { color: colors.textPrimary }]}>
+              {t(`drawer.${item.label}`)}
+            </Text>
+          </Pressable>
+        ))}
       </ScrollView>
 
       {FEATURES.auth ? (
@@ -305,51 +244,9 @@ export function CustomDrawer() {
   );
 }
 
-type DrawerItem = (typeof ITEMS)[number];
-
-/** One option in edit mode: its icon and name, and a show/hide switch. */
-function EditRow({ item, visible }: { item: DrawerItem; visible: boolean }) {
-  const { t } = useTranslation();
-  const { colors, typography, spacing } = useTheme();
-  const label = t(`drawer.${item.label}`);
-  return (
-    <View
-      style={[
-        styles.row,
-        { paddingHorizontal: spacing.md, gap: spacing.md },
-        !visible && styles.hiddenRow,
-      ]}
-      testID={`drawer-edit-${item.label}`}
-    >
-      <Icon name={item.icon} size={20} color={colors.primaryText} />
-      <Text
-        style={[
-          typography.label,
-          styles.editLabel,
-          { color: colors.textPrimary },
-        ]}
-      >
-        {label}
-      </Text>
-      <Switch
-        value={visible}
-        onValueChange={next => sidebarPrefs.setVisible(item.label, next)}
-        accessibilityLabel={t('drawer.showOption', { name: label })}
-        trackColor={{ false: colors.disabled, true: colors.primary }}
-        thumbColor={colors.surface}
-        testID={`drawer-toggle-${item.label}`}
-      />
-    </View>
-  );
-}
-
 const styles = StyleSheet.create({
-  logo: { alignSelf: 'flex-start' },
-  editBar: { flexDirection: 'row', alignItems: 'center' },
-  editHint: { flex: 1 },
-  editLabel: { flex: 1 },
-  hiddenRow: { opacity: 0.5 },
   container: { flex: 1 },
+  logo: { alignSelf: 'flex-start' },
   row: { flexDirection: 'row', alignItems: 'center', minHeight: 52 },
   items: { flexGrow: 1, flexShrink: 1 },
   footer: { justifyContent: 'flex-end' },
