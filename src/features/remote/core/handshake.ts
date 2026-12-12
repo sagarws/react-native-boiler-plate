@@ -64,6 +64,7 @@ export type DenyCode =
   | 'busy'
   | 'not-accepting'
   | 'unattended-off'
+  | 'not-trusted'
   | 'timeout'
   | 'no-session'
   | 'screen-permission';
@@ -76,6 +77,7 @@ const DENY_CODES: readonly DenyCode[] = [
   'busy',
   'not-accepting',
   'unattended-off',
+  'not-trusted',
   'timeout',
   'no-session',
   'screen-permission',
@@ -91,6 +93,8 @@ const DENY_MESSAGES: Record<DenyCode, string> = {
   'not-accepting': 'The other computer does not accept remote connections.',
   'unattended-off':
     'Unattended access is off on the other computer. Connect without a password to ask the person there.',
+  'not-trusted':
+    'This device is not trusted on the other computer yet. Connect once the normal way, then trust it there.',
   timeout: 'Nobody answered the request at the other computer.',
   'no-session': 'The session is over and cannot be resumed.',
   'screen-permission':
@@ -210,7 +214,7 @@ export interface Granted {
   resumeToken: Uint8Array;
   permission: RemotePermission;
   expiresInMs: number | null;
-  method: 'password' | 'attended' | 'resume';
+  method: 'password' | 'attended' | 'resume' | 'trusted';
   raw: WireMessage;
 }
 
@@ -219,6 +223,8 @@ export interface ClientOptions {
   purpose: 'connect' | 'resume' | 'probe';
   expectedId?: string;
   pinnedFingerprint?: string;
+  /** Connect as a trusted device: no password, no approval. Denied 'not-trusted' if the host has not trusted this key. */
+  trusted?: boolean;
   password?: string;
   requestPermission?: RemotePermission;
   resume?: { sessionId: string; token: Uint8Array };
@@ -306,6 +312,8 @@ export const runClientHandshake = async (
       auth.method = 'resume';
       auth.sessionId = options.resume.sessionId;
       auth.proof = toBase64(resumeProof(options.resume.token, transcript));
+    } else if (options.trusted) {
+      auth.method = 'trusted';
     } else if (options.password) {
       if (!host.unattended || !kdfRaw)
         throw new RemoteError(
@@ -379,6 +387,8 @@ export const runClientHandshake = async (
                 ? 'password'
                 : msg.method === 'resume'
                 ? 'resume'
+                : msg.method === 'trusted'
+                ? 'trusted'
                 : 'attended',
             raw: msg,
           },

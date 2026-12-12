@@ -79,6 +79,8 @@ export interface SavedDevice {
   fingerprint: string;
   favorite: boolean;
   lastConnectedAt: number | null;
+  /** Last time this phone got in as a trusted device (no password/approval). Shown as "Trusted". */
+  trustedAt?: number | null;
 }
 
 /** A device that connected to this phone: trusted (seen) or blocked. */
