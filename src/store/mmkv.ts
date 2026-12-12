@@ -8,6 +8,12 @@ export const storage = new MMKV({ id: 'app.default' });
  */
 export const networkStorage = new MMKV({ id: 'app.networkInspector' });
 
+/**
+ * Remote Terminal: this phone's private key and its paired computers, in a
+ * file of their own (app-private; Android backups are off for this app).
+ */
+export const terminalStorage = new MMKV({ id: 'app.remoteTerminal' });
+
 /** Every MMKV key the app uses, in one place so two features can't collide. */
 export const StorageKeys = {
   Language: 'app.language',
@@ -65,4 +71,12 @@ export const StorageKeys = {
   NetworkIndex: 'network.index',
   /** Network Inspector (networkStorage): prefix + record id → full record. */
   NetworkRecordPrefix: 'network.record.',
+  /** Remote Terminal (terminalStorage): this phone's Ed25519 private key, base64. */
+  TerminalIdentity: 'terminal.identity',
+  /** Remote Terminal (terminalStorage): paired computers. */
+  TerminalComputers: 'terminal.computers',
+  /** Remote Terminal (terminalStorage): this phone's name, font size. */
+  TerminalPrefs: 'terminal.prefs',
+  /** Remote Terminal (terminalStorage): folders terminals were started in, per computer. */
+  TerminalFolders: 'terminal.folders',
 } as const;

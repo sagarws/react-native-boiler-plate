@@ -41,6 +41,7 @@ src/specs/            TurboModule codegen specs — each imported only by its ow
                       NativeNetInspector → network, NativePhotoWidget → photoWidget,
                       NativeAlarms → src/services/alarms)
 src/services/alarms/  shared alarm engine bridge (Reminders + Utility timers) — docs/REMINDERS.md
+src/services/remoteTerminal/  Remote Terminal protocol, crypto, relay client — docs/REMOTE_TERMINAL.md
 src/features/
   expense/            Expense Tracker + Scan QR & Pay (UPI intents) — the start screen;
                       docs/EXPENSE_TRACKER.md
@@ -60,6 +61,9 @@ src/features/
   network/            Network Inspector: in-app browser (WebView) that records the
                       API calls of allowed sites; list, detail, cURL, JSON export —
                       docs/NETWORK_INSPECTOR.md
+  remoteTerminal/     Remote Terminal: the computer's terminals + Claude Code via
+                      Featured App (QR pairing, no sign-in, xterm WebView) —
+                      docs/REMOTE_TERMINAL.md
   auth/  session/     boilerplate login (disabled)
 src/navigation/  src/i18n/  src/theme/  src/types/
 src/shared/           assets/ components/ hooks/ utils/ — cross-feature only

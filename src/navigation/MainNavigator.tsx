@@ -28,6 +28,12 @@ import {
   NetworkInspectorScreen,
 } from '@/features/network';
 import {
+  RemoteTerminalScreen,
+  TerminalPairScreen,
+  TerminalSessionScreen,
+  TerminalSessionsScreen,
+} from '@/features/remoteTerminal';
+import {
   AboutScreen,
   AppearanceScreen,
   SettingsScreen,
@@ -171,6 +177,22 @@ export default function MainNavigator() {
         <Stack.Screen
           name={ROUTES.NETWORK_CALL}
           component={NetworkCallDetailScreen}
+        />
+        <Stack.Screen
+          name={ROUTES.REMOTE_TERMINAL}
+          component={RemoteTerminalScreen}
+        />
+        <Stack.Screen
+          name={ROUTES.TERMINAL_PAIR}
+          component={TerminalPairScreen}
+        />
+        <Stack.Screen
+          name={ROUTES.TERMINAL_SESSIONS}
+          component={TerminalSessionsScreen}
+        />
+        <Stack.Screen
+          name={ROUTES.TERMINAL_SESSION}
+          component={TerminalSessionScreen}
         />
         <Stack.Screen name={ROUTES.SETTINGS} component={SettingsScreen} />
         <Stack.Screen name={ROUTES.APPEARANCE} component={AppearanceScreen} />

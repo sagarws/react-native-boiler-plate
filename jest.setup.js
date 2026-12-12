@@ -5,6 +5,9 @@
  * widen one when a test needs more, and drop it if you remove the dependency.
  */
 
+// Node already has crypto.getRandomValues; the polyfill's native half does not exist here.
+jest.mock('react-native-get-random-values', () => ({}));
+
 jest.mock('react-native-localize', () => ({
   getLocales: () => [
     { countryCode: 'GB', languageTag: 'en-GB', languageCode: 'en', isRTL: false },

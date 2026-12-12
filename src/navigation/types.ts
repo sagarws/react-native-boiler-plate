@@ -91,6 +91,14 @@ export type MainStackParamList = {
   NetworkBrowser: { url: string };
   NetworkCalls: undefined;
   NetworkCall: { callId: string };
+  /** Remote Terminal: paired computers (Featured App), no sign-in. */
+  RemoteTerminal: undefined;
+  /** Pair with a computer: QR code or ID + code. */
+  TerminalPair: undefined;
+  /** One computer's terminals. */
+  TerminalSessions: { computerId: string };
+  /** One terminal, live. */
+  TerminalSession: { computerId: string; sessionId: string };
   /** `tab` opens a Settings tab directly (e.g. from File Management). */
   Settings:
     | { tab?: 'general' | 'ocr' | 'files' | 'followup' | 'recording' }

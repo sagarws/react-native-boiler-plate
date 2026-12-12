@@ -29,6 +29,7 @@ class MainApplication : Application(), ReactApplication {
           add(RecorderPackage())
           add(ExpensePackage())
           add(NetInspectorPackage())
+          add(com.rnboilerplate.remoteterminal.RemoteTerminalPackage())
         },
     )
   }

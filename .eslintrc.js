@@ -38,6 +38,11 @@ module.exports = {
       rules: { 'no-bitwise': 'off' },
     },
     {
+      // Remote Terminal's wire encoding and crypto glue: byte-level work.
+      files: ['src/services/remoteTerminal/bytes.ts', 'src/services/remoteTerminal/crypto.ts'],
+      rules: { 'no-bitwise': 'off' },
+    },
+    {
       files: ['public/crome-extension/test/**/*.mjs', 'public/crome-extension/scripts/**/*.mjs'],
       env: { node: true },
     },
@@ -48,5 +53,7 @@ module.exports = {
     'android/build/',
     'android/app/build/',
     'public/crome-extension-dist/',
+    // xterm.js inlined by scripts/build-terminal-html.mjs.
+    'src/features/remoteTerminal/components/terminalHtml.generated.ts',
   ],
 };
