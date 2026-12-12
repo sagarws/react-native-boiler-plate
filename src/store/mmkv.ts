@@ -105,4 +105,6 @@ export const StorageKeys = {
   RemoteHistory: 'remote.history',
   /** Remote Access: other devices' passwords, sealed with an Android Keystore key (never plain). */
   RemoteSavedPasswords: 'remote.savedPasswords',
+  /** Sidebar: the options the user hid (tap the sidebar logo to edit). */
+  SidebarHidden: 'app.sidebarHidden',
 } as const;
