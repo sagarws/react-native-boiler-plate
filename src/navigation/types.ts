@@ -60,6 +60,7 @@ export type MainStackParamList = {
   Utility: undefined;
   UtilityCompass: undefined;
   UtilityScanner: undefined;
+  UtilityScanGun: undefined;
   UtilityDocuments: undefined;
   UtilityDocument: { documentId: string };
   UtilityWaterEject: undefined;
@@ -99,9 +100,20 @@ export type MainStackParamList = {
   TerminalSessions: { computerId: string };
   /** One terminal, live. */
   TerminalSession: { computerId: string; sessionId: string };
+  /** Remote Access: connect, this phone, history; `tab` opens a section directly. */
+  RemoteAccess: { tab?: 'connect' | 'phone' | 'history' } | undefined;
+  /** Share Live Camera: the phone's camera as a browser-viewable live stream. */
+  LiveCamera: undefined;
+  /** 8D Audio Studio: music player + spatial audio engine. */
+  AudioStudio: undefined;
+  /** The open remote session's screen (full screen). */
+  RemoteViewer: undefined;
+  UtilityYouTube: undefined;
   /** `tab` opens a Settings tab directly (e.g. from File Management). */
   Settings:
-    | { tab?: 'general' | 'ocr' | 'files' | 'followup' | 'recording' }
+    | {
+        tab?: 'general' | 'ocr' | 'files' | 'followup' | 'recording' | 'remote';
+      }
     | undefined;
   Appearance: undefined;
   About: undefined;

@@ -97,8 +97,8 @@ android {
         targetSdkVersion rootProject.ext.targetSdkVersion
         // Play rejects any bundle whose versionCode is not strictly greater than
         // the highest already uploaded to this listing.
-        versionCode 1
-        versionName "0.1.0"
+        versionCode 3
+        versionName "2.0.0"
     }
     // Release key settings: `-P` / ~/.gradle/gradle.properties first, else the
     // project-local, gitignored android/keystore.properties (so one machine's
@@ -133,6 +133,11 @@ android {
             }
         }
     }
+    // NewPipeExtractor (YouTube Downloader) uses java.nio / java.time APIs
+    // missing below Android 13; desugaring backports them (minSdk 24).
+    compileOptions {
+        coreLibraryDesugaringEnabled true
+    }
     // JVM unit tests: Android framework stubs (e.g. Color.parseColor in
     // config defaults) return defaults instead of throwing.
     testOptions {
@@ -154,6 +159,11 @@ android {
 }
 
 dependencies {
+    // 8D Audio Studio: native DSP engine + Media3 player (media session,
+    // notification, lock screen, headset buttons, audio focus, pitch-preserving speed).
+    implementation(project(":spatialaudio"))
+    implementation("androidx.media3:media3-exoplayer:1.9.0")
+    implementation("androidx.media3:media3-session:1.9.0")
     // The version of react-native is set by the React Native Gradle Plugin
     implementation("com.facebook.react:react-android")
 
@@ -174,6 +184,11 @@ dependencies {
     // 4.8.0+ ships 16 KB-aligned native libraries.
     implementation("cz.adaptech.tesseract4android:tesseract4android:4.9.0")
 
+    // Remote Access: native Argon2id for the password check
+    // (remote/RemoteControlModule.kt). Already pulled in by another library;
+    // declared so it cannot silently disappear.
+    implementation("org.bouncycastle:bcprov-jdk15to18:1.78.1")
+
     // Utility tools (utility/). Camera preview + analysis for the QR/barcode
     // scanner; the barcode model is bundled (offline, no Play download).
     implementation("androidx.camera:camera-camera2:1.6.2")
@@ -190,6 +205,15 @@ dependencies {
     // Network Inspector: document-start capture script, scoped by Chromium to
     // the allowed origins (same version react-native-webview builds against).
     implementation("androidx.webkit:webkit:1.14.0")
+
+    // Utility → YouTube Downloader (ytdownload/): reads video details and
+    // stream URLs and solves YouTube's player challenges. JitPack; needs the
+    // nio desugaring below and the Rhino keep rules in proguard-rules.pro.
+    implementation("com.github.teamnewpipe:NewPipeExtractor:v0.26.5")
+    // Share Live Camera (livecamera/): QR codes for the share link, drawn
+    // natively (encoder only; no camera or scanning code).
+    implementation("com.google.zxing:core:3.5.3")
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs_nio:2.1.5")
 
     // JVM unit tests for the pure OCR text assembly (src/test).
     testImplementation("junit:junit:4.13.2")

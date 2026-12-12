@@ -2,7 +2,7 @@
  * @format
  */
 
-// Secure randomness for Remote Terminal's keys (crypto.getRandomValues). Must load first.
+// crypto.getRandomValues for Remote Access and Remote Terminal keys (pure-JS crypto). Must load first.
 import 'react-native-get-random-values';
 import { AppRegistry } from 'react-native';
 import App from './App';

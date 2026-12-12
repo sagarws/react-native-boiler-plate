@@ -25,13 +25,15 @@ type Tool = {
     | 'compass'
     | 'measure'
     | 'scanner'
+    | 'scanGun'
     | 'documents'
     | 'water'
     | 'recorder'
     | 'stopwatch'
     | 'timer'
     | 'level'
-    | 'converter';
+    | 'converter'
+    | 'youtube';
   route:
     | typeof ROUTES.UTILITY_STOPWATCH
     | typeof ROUTES.UTILITY_TIMER
@@ -40,9 +42,11 @@ type Tool = {
     | typeof ROUTES.UTILITY_COMPASS
     | typeof ROUTES.UTILITY_MEASURE
     | typeof ROUTES.UTILITY_SCANNER
+    | typeof ROUTES.UTILITY_SCAN_GUN
     | typeof ROUTES.UTILITY_DOCUMENTS
     | typeof ROUTES.UTILITY_WATER_EJECT
-    | typeof ROUTES.UTILITY_RECORDER;
+    | typeof ROUTES.UTILITY_RECORDER
+    | typeof ROUTES.UTILITY_YOUTUBE;
   icon: IconName;
   color: string;
 };
@@ -53,6 +57,12 @@ const TOOLS: readonly Tool[] = [
     route: ROUTES.UTILITY_SCANNER,
     icon: 'qrCode',
     color: 'violet',
+  },
+  {
+    key: 'scanGun',
+    route: ROUTES.UTILITY_SCAN_GUN,
+    icon: 'scanLine',
+    color: 'teal',
   },
   {
     key: 'documents',
@@ -108,6 +118,12 @@ const TOOLS: readonly Tool[] = [
     icon: 'monitor',
     color: 'rose',
   },
+  {
+    key: 'youtube',
+    route: ROUTES.UTILITY_YOUTUBE,
+    icon: 'download',
+    color: 'orange',
+  },
 ];
 
 /**
@@ -154,12 +170,16 @@ export default function UtilityHubScreen() {
           : { text: t('utility.needsCameraAr'), warn: false };
       case 'scanner':
         return { text: t('utility.needsCamera'), warn: false };
+      case 'scanGun':
+        return { text: t('utility.needsBluetooth'), warn: false };
       case 'documents':
         return docs === false
           ? { text: t('utility.docsUnavailableShort'), warn: true }
           : { text: t('utility.noPermissionNeeded'), warn: false };
       case 'recorder':
         return { text: t('utility.needsCaptureConsent'), warn: false };
+      case 'youtube':
+        return { text: t('utility.needsInternet'), warn: false };
       default:
         return { text: t('utility.usesSpeaker'), warn: false };
     }

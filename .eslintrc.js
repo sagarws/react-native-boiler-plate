@@ -55,5 +55,7 @@ module.exports = {
     'public/crome-extension-dist/',
     // xterm.js inlined by scripts/build-terminal-html.mjs.
     'src/features/remoteTerminal/components/terminalHtml.generated.ts',
+    // Live camera server: its own package (server/live-camera).
+    'server/',
   ],
 };

@@ -6,7 +6,10 @@
 on a React Native boilerplate. Native capture + ML Kit OCR live in
 `android/app/src/main/java/com/rnboilerplate/screenocr/`; see `docs/SCREEN_OCR.md`. The
 boilerplate's login/session/API layers remain but are off (`FEATURES.auth = false`).
-Offline by design: no backend, no network calls, release builds strip `INTERNET`.
+Offline by design for screen text: no backend, and OCR text/screenshots never leave the
+device. The exceptions are opt-in features that exist to talk to other devices or services
+(Translation, Remote Access — `docs/REMOTE_ACCESS.md`, Utility → YouTube Downloader —
+`docs/UTILITY.md`).
 
 |  |  |
 |---|---|
@@ -37,8 +40,10 @@ src/services/realtime/
 src/store/mmkv.ts     every storage key, in one place
 src/specs/            TurboModule codegen specs — each imported only by its owner's services/
                       (NativeScreenOcr → capture, NativeFollowUp → followup,
-                      NativeUtility + NativeRecorder → utility, NativeExpense → expense,
+                      NativeUtility + NativeRecorder + NativeScanKeyboard → utility, NativeExpense → expense,
                       NativeNetInspector → network, NativePhotoWidget → photoWidget,
+                      NativeRemoteControl → remote,
+                      NativeLiveCamera → liveCamera,
                       NativeAlarms → src/services/alarms)
 src/services/alarms/  shared alarm engine bridge (Reminders + Utility timers) — docs/REMINDERS.md
 src/services/remoteTerminal/  Remote Terminal protocol, crypto, relay client — docs/REMOTE_TERMINAL.md
@@ -51,7 +56,7 @@ src/features/
   settings/           settings, appearance, about
   life/               Manage Life (projects, targets, widget)
   followup/           Follow Up CRM (contacts, follow-ups, reminders) — docs/FOLLOW_UP.md
-  utility/            Utility tools (scanner, documents, compass, AR + angle measure,
+  utility/            Utility tools (scanner, scanner gun → PC via Bluetooth keyboard, documents, compass, AR + angle measure,
                       multiple stopwatch / timer, level, converter, water eject,
                       screen recorder) — docs/UTILITY.md, docs/SCREEN_RECORDER.md
   reminders/          Reminders & alarms (birthdays, events; snooze, ringtones,
@@ -64,6 +69,12 @@ src/features/
   remoteTerminal/     Remote Terminal: the computer's terminals + Claude Code via
                       Featured App (QR pairing, no sign-in, xterm WebView) —
                       docs/REMOTE_TERMINAL.md
+  remote/             Remote Access: control a computer/phone running Featured App,
+                      or let one control this phone; desktop-compatible protocol
+                      (core/), WebRTC video, accessibility input — docs/REMOTE_ACCESS.md
+  liveCamera/         Share Live Camera: phone camera → WebRTC (WHIP) → own server
+                      (server/live-camera: Node + MediaMTX + Caddy, Docker) → public
+                      browser link; foreground service while live — server/live-camera/README.md
   auth/  session/     boilerplate login (disabled)
 src/navigation/  src/i18n/  src/theme/  src/types/
 src/shared/           assets/ components/ hooks/ utils/ — cross-feature only
@@ -83,8 +94,10 @@ src/shared/           assets/ components/ hooks/ utils/ — cross-feature only
 - **Do not lower `targetSdk` below 36 or the NDK below r28** — Play Store floor and 16KB
   page-size compliance.
 - **Do not commit secrets** — `.env`, keystores and signing passwords stay out of git.
-- **Do not add network access or log extracted text.** Screenshots and OCR text never
-  leave the device or reach logs/notifications.
+- **Do not add network access beyond the approved, user-started features** (Speak with
+  Translation, YouTube Downloader) **or log extracted text.** Screenshots and OCR text
+  never leave the device or reach logs/notifications. Any new network use needs the
+  user's explicit approval first.
 - **Do not bypass Android capture consent** or secure-screen (`FLAG_SECURE`) protection.
 
 ## Definition of done
