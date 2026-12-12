@@ -1,9 +1,24 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <!-- Debug builds only need this to reach Metro. Release builds strip it
          (src/release/AndroidManifest.xml), so the shipped app cannot make
          network requests at all — screenshots and text never leave the device. -->
     <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- In-app updater (src/features/appUpdate). This build is sideloaded, so
+         it installs its own updates: it downloads the APK the release-check
+         endpoint points at and opens the system installer, which still asks
+         the user to confirm and rejects an APK signed with another key.
+         Google Play forbids this permission for self-updates: drop it (and
+         the updater) from any build uploaded to Play. -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <!-- react-native-blob-util (the updater's downloader) declares these; the
+         updater only writes to the app's own cache folder, so none is needed. -->
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" tools:node="remove" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" tools:node="remove" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" tools:node="remove" />
+    <uses-permission android:name="android.permission.DOWNLOAD_WITHOUT_NOTIFICATION" tools:node="remove" />
     <!-- Android 13+: lets the capture service's ongoing notification show. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <!-- Utility: QR/barcode scanner and AR Measure (asked only when one of

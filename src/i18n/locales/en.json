@@ -265,6 +265,24 @@
     "welcomeName": "Welcome, {{name}}",
     "subtitle": "This is your home screen. Replace it with your app."
   },
+  "appUpdate": {
+    "availableTitle": "Update available",
+    "availableBody": "A new version of Akshar is ready. You have version {{current}}.",
+    "available": "Version {{version}} is available.",
+    "update": "Update",
+    "later": "Later",
+    "downloadLink": "Download link",
+    "downloadLinkA11y": "Open the download link for version {{version}} in the browser",
+    "downloading": "Downloading version {{version}}… {{percent}}%",
+    "ready": "Version {{version}} is ready to install.",
+    "readyHint": "Tap Install, then confirm on the next screen.",
+    "failed": "Could not download version {{version}}. Check the internet connection, or use the download link.",
+    "install": "Install",
+    "progressLabel": "Update download progress",
+    "requiredTitle": "Update required",
+    "requiredBody": "Version {{version}} must be installed before you can continue. You have version {{current}}. Your data on this phone is kept.",
+    "versionLine": "Version {{version}}"
+  },
   "drawer": {
     "expense": "Expense Tracker",
     "home": "OCR",

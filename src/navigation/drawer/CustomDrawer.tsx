@@ -11,6 +11,7 @@ import { useTranslation } from 'react-i18next';
 import { useNavigation } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { FEATURES } from '@/config';
+import { AppVersionFooter } from '@/features/appUpdate';
 import { signOut, useSession } from '@/features/session';
 import type { IconName } from '@/shared/assets';
 import { BrandLogo, Icon } from '@/shared/components';
@@ -228,6 +229,8 @@ export function CustomDrawer() {
           </Pressable>
         </View>
       ) : null}
+
+      <AppVersionFooter />
 
       <TabAccessModal
         visible={accessOpen}

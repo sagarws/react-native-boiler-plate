@@ -75,6 +75,8 @@ src/features/
   liveCamera/         Share Live Camera: phone camera → WebRTC (WHIP) → own server
                       (server/live-camera: Node + MediaMTX + Caddy, Docker) → public
                       browser link; foreground service while live — server/live-camera/README.md
+  appUpdate/          in-app updater (APP_UPDATE_URL, APK download + installer,
+                      download link, version in sidebar) — docs/APP_UPDATE.md
   auth/  session/     boilerplate login (disabled)
 src/navigation/  src/i18n/  src/theme/  src/types/
 src/shared/           assets/ components/ hooks/ utils/ — cross-feature only
