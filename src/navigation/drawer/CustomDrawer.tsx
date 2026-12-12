@@ -350,7 +350,6 @@ const styles = StyleSheet.create({
   editLabel: { flex: 1 },
   hiddenRow: { opacity: 0.5 },
   container: { flex: 1 },
-  logo: { alignSelf: 'flex-start' },
   row: { flexDirection: 'row', alignItems: 'center', minHeight: 52 },
   items: { flexGrow: 1, flexShrink: 1 },
   footer: { justifyContent: 'flex-end' },

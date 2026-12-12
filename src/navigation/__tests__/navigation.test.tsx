@@ -452,6 +452,9 @@ describe('after onboarding', () => {
   });
 
   it('hides a sidebar option chosen after tapping the logo', async () => {
+    // Only tabs allowed in tab access can be shown or hidden.
+    tabAccessStore.set('Utility', true);
+    tabAccessStore.set('ManageLife', true);
     const renderer = await renderApp();
     await pressLabel(renderer, 'Open menu');
     await pressId(renderer, 'drawer-logo');
