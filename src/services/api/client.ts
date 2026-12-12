@@ -76,7 +76,9 @@ export async function request<TResponse>(
     timeoutMs = DEFAULT_TIMEOUT_MS,
     signal,
   } = options;
-  const url = `${getApiBaseUrl()}${path}`;
+  // An absolute https URL (a third-party endpoint such as the release check)
+  // is used as-is; anything else is a path on the configured backend.
+  const url = /^https:\/\//i.test(path) ? path : `${getApiBaseUrl()}${path}`;
 
   const controller = new AbortController();
   const timeoutId = setTimeout(() => controller.abort(), timeoutMs);

@@ -53,6 +53,29 @@ jest.mock('react-native-config', () => ({
     API_BASE_URL: 'https://api.test.local',
     APP_ENV: 'development',
     SENTRY_DSN: '',
+    APP_UPDATE_URL: 'https://updates.test.local/api/software/akshar',
+  },
+}));
+
+// In-app updater (features/appUpdate). Tests never touch a real filesystem:
+// every call resolves to an empty success; tests override what they need.
+jest.mock('react-native-blob-util', () => ({
+  __esModule: true,
+  default: {
+    fs: {
+      exists: jest.fn().mockResolvedValue(true),
+      unlink: jest.fn().mockResolvedValue(undefined),
+      mkdir: jest.fn().mockResolvedValue(undefined),
+      mv: jest.fn().mockResolvedValue(true),
+      ls: jest.fn().mockResolvedValue([]),
+      slice: jest.fn().mockResolvedValue(''),
+      readFile: jest.fn().mockResolvedValue(''),
+      dirs: { DocumentDir: '/tmp/documents', CacheDir: '/tmp/cache' },
+    },
+    android: {
+      actionViewIntent: jest.fn().mockResolvedValue(true),
+    },
+    config: jest.fn(() => ({ fetch: jest.fn() })),
   },
 }));
 

@@ -3,6 +3,8 @@ declare module 'react-native-config' {
     /** Backend base URL, e.g. https://api.example.com. Required, no trailing slash. */
     API_BASE_URL?: string;
     SENTRY_DSN?: string;
+    /** In-app updater release-check URL (https). Optional; blank disables it. */
+    APP_UPDATE_URL?: string;
     APP_ENV?: 'development' | 'staging' | 'production';
     /**
      * File Management's default shared Google Drive. Native-only: read by

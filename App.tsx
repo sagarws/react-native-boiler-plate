@@ -4,6 +4,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import '@/i18n';
 import RootNavigator from '@/navigation/RootNavigator';
 import { setAuthTokenProvider } from '@/services/api';
+import { AppUpdatePrompt } from '@/features/appUpdate';
 import { useCaptureSync } from '@/features/capture';
 import { useReminderSync } from '@/features/followup';
 import { useLifeWidgetSync } from '@/features/life';
@@ -13,7 +14,7 @@ import { ThemeProvider, useTheme } from '@/theme';
 
 // Registered at module scope as well as in the effect so any request fired
 // before the first render still carries the bearer token. Inert while
-// `FEATURES.auth` is off — the OCR app makes no network requests.
+// `FEATURES.auth` is off.
 setAuthTokenProvider(() => sessionStore.read()?.accessToken);
 
 /** Everything that needs the theme: status bar, capture/widget sync, navigation. */
@@ -31,6 +32,8 @@ function ThemedApp() {
         backgroundColor={colors.background}
       />
       <RootNavigator />
+      {/* Self-update pop-up for the sideloaded build (APP_UPDATE_URL). */}
+      <AppUpdatePrompt />
     </>
   );
 }

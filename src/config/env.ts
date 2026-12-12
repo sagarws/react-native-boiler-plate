@@ -5,6 +5,8 @@ type AppEnv = 'development' | 'staging' | 'production';
 type Env = {
   apiBaseUrl: string;
   sentryDsn: string | undefined;
+  /** Full https URL of the release-check endpoint; undefined turns the updater off. */
+  appUpdateUrl: string | undefined;
   appEnv: AppEnv;
 };
 
@@ -30,10 +32,24 @@ function parseAppEnv(value: string | undefined): AppEnv {
   );
 }
 
+/** Optional https URL: blank → undefined; anything but https fails fast. */
+function parseHttpsUrl(
+  key: string,
+  value: string | undefined,
+): string | undefined {
+  const trimmed = value?.trim();
+  if (!trimmed) return undefined;
+  if (!/^https:\/\/\S+$/i.test(trimmed)) {
+    throw new Error(`[config] ${key} must be an https URL, got "${trimmed}".`);
+  }
+  return trimmed;
+}
+
 function load(): Env {
   return {
     apiBaseUrl: requireValue('API_BASE_URL', Config.API_BASE_URL),
     sentryDsn: Config.SENTRY_DSN || undefined,
+    appUpdateUrl: parseHttpsUrl('APP_UPDATE_URL', Config.APP_UPDATE_URL),
     appEnv: parseAppEnv(Config.APP_ENV),
   };
 }

@@ -64,6 +64,8 @@ src/features/
   remoteTerminal/     Remote Terminal: the computer's terminals + Claude Code via
                       Featured App (QR pairing, no sign-in, xterm WebView) —
                       docs/REMOTE_TERMINAL.md
+  appUpdate/          in-app updater (APP_UPDATE_URL, APK download + installer,
+                      download link, version in sidebar) — docs/APP_UPDATE.md
   auth/  session/     boilerplate login (disabled)
 src/navigation/  src/i18n/  src/theme/  src/types/
 src/shared/           assets/ components/ hooks/ utils/ — cross-feature only

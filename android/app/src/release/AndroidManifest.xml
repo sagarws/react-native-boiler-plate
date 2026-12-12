@@ -8,6 +8,10 @@
          the user's own key, after explicit opt-in. Every other mode is fully
          on-device.
 
+         The in-app updater also uses it: it asks APP_UPDATE_URL for the latest
+         version number and downloads the published APK. It sends nothing
+         about the user — no OCR text, screenshots or identifiers.
+
          ML Kit bundles Google's datatransport usage-logging uploader. While
          the app had no INTERNET permission it could not send anything; now
          that translation needs the network, its backend discovery and upload
