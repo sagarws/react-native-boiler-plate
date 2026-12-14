@@ -168,6 +168,7 @@ export function DeviceLists({
                 subtitle={[
                   displayDeviceId(device.id),
                   online.has(device.id) ? t('remote.connect.lan') : null,
+                  device.trustedAt ? t('remote.connect.trusted') : null,
                   device.lastConnectedAt
                     ? t('remote.connect.lastConnected', {
                         when: formatRelative(

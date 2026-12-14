@@ -19,6 +19,15 @@ device has one. Devices on the same Wi-Fi appear under *On this network* — tap
 one. Every device you connect to is saved (long-press / ⋯ for favorite,
 connect with password, remove).
 
+**Trusted device (no password).** After you connect to a computer, that
+computer's owner can mark this phone as a *trusted device* in Featured App
+(Remote Desktop → the active session, or *Devices that used the unattended
+password*). From then on this phone reconnects to that computer with no
+password and no approval — a saved device then shows **Trusted**. It is set up
+per computer and is pinned to this phone's key, so reinstalling the app means
+being trusted again. Nothing to turn on here: the phone tries the trusted way
+first and falls back to the normal flow when it is not trusted.
+
 In the viewer:
 
 | Gesture | Touch mode (default) | Trackpad mode |

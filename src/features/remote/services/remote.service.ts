@@ -287,14 +287,20 @@ class RemoteService {
       purpose: 'connect' as const,
       ...(parsed.kind === 'id' ? { expectedId: parsed.id } : {}),
       ...(saved?.fingerprint ? { pinnedFingerprint: saved.fingerprint } : {}),
-      requestPermission: (settings.viewOnly ? 'view' : 'control') as RemotePermission,
+      requestPermission: (settings.viewOnly
+        ? 'view'
+        : 'control') as RemotePermission,
       signal: abort.signal,
       onHost: (host: HostInfo) => {
         this.set({ connect: { ...this.state.connect, hostName: host.name } });
       },
       onPending: ({ verificationCode }: { verificationCode: string }) =>
         this.set({
-          connect: { ...this.state.connect, stage: 'waiting', verificationCode },
+          connect: {
+            ...this.state.connect,
+            stage: 'waiting',
+            verificationCode,
+          },
         }),
       onPasswordProgress: (progress: number) =>
         this.set({ connect: { ...this.state.connect, progress } }),
@@ -313,25 +319,44 @@ class RemoteService {
       try {
         stream = await dial(route, timeoutMs);
       } catch (error) {
-        lastError = new RemoteError('network', error instanceof Error ? error.message : String(error));
+        lastError = new RemoteError(
+          'network',
+          error instanceof Error ? error.message : String(error),
+        );
         return 'next-route';
       }
       try {
-        const result = await runClientHandshake(stream, { ...baseOptions, ...extra });
+        const result = await runClientHandshake(stream, {
+          ...baseOptions,
+          ...extra,
+        });
         if (!result.granted || abort.signal.aborted) {
           result.channel.close();
           return 'stop';
         }
         this.abort = null;
-        if (parsed.kind === 'id' && password && result.granted.method === 'password' && (usedSaved || remember))
-          void this.passwords.save(parsed.id, password).then(() => this.refreshSavedPasswords());
+        if (
+          parsed.kind === 'id' &&
+          password &&
+          result.granted.method === 'password' &&
+          (usedSaved || remember)
+        )
+          void this.passwords
+            .save(parsed.id, password)
+            .then(() => this.refreshSavedPasswords());
         this.startViewer(result.host, result.granted, result.channel, route);
         return 'ok';
       } catch (error) {
         lastError = error;
-        if ('trusted' in extra && error instanceof RemoteError && error.code === 'not-trusted') return 'not-trusted';
+        if (
+          'trusted' in extra &&
+          error instanceof RemoteError &&
+          error.code === 'not-trusted'
+        )
+          return 'not-trusted';
         // Only a network failure moves on to the next route; an answer from the host is final.
-        if (!(error instanceof RemoteError) || error.code !== 'network') return 'stop';
+        if (!(error instanceof RemoteError) || error.code !== 'network')
+          return 'stop';
         return 'next-route';
       }
     };
@@ -339,14 +364,20 @@ class RemoteService {
     for (const { route, timeoutMs } of routes) {
       if (abort.signal.aborted) break;
       if (canTrust) {
-        const trustedResult = await attempt(route, timeoutMs, { trusted: true });
+        const trustedResult = await attempt(route, timeoutMs, {
+          trusted: true,
+        });
         if (trustedResult === 'ok') return true;
         if (trustedResult === 'stop') break;
         if (trustedResult === 'next-route') continue;
         // 'not-trusted': the owner has not trusted this phone there; fall back on the same route.
         if (parsed.kind === 'id') this.markUntrusted(parsed.id);
       }
-      const result = await attempt(route, timeoutMs, password ? { password } : {});
+      const result = await attempt(
+        route,
+        timeoutMs,
+        password ? { password } : {},
+      );
       if (result === 'ok') return true;
       if (result === 'stop') break;
     }
@@ -507,7 +538,9 @@ class RemoteService {
   /** The owner stopped trusting this phone there: drop the local "Trusted" flag. */
   private markUntrusted(id: string): void {
     if (!this.state.saved.some(d => d.id === id && d.trustedAt)) return;
-    const saved = this.state.saved.map(d => (d.id === id ? { ...d, trustedAt: null } : d));
+    const saved = this.state.saved.map(d =>
+      d.id === id ? { ...d, trustedAt: null } : d,
+    );
     saveDevices(saved);
     this.set({ saved });
   }

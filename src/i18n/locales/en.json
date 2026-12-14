@@ -2876,6 +2876,7 @@
       "deviceActions": "{{name}} ({{id}})",
       "connectWithPassword": "Connect with password",
       "lan": "Same network",
+      "trusted": "Trusted",
       "relay": "Through the remote server",
       "savedPassword": "Saved password will be used",
       "forgetPassword": "Forget",

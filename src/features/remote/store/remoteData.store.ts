@@ -75,6 +75,7 @@ const cleanDevice = (r: Record<string, unknown>): SavedDevice | null => {
     favorite: r.favorite === true,
     lastConnectedAt:
       typeof r.lastConnectedAt === 'number' ? r.lastConnectedAt : null,
+    trustedAt: typeof r.trustedAt === 'number' ? r.trustedAt : null,
   };
 };
 
